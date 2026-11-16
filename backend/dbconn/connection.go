@@ -1,10 +1,13 @@
 package main
+
 import (
-	"fmt",
+	"context"
+
 	"github.com/jackc/pgx/v5"
 )
+
 func connect() (*pgx.Conn, error) {
-	conn, err = pgx.Connect(context.background(), "postgres://postgres:postgres@localhost:5432/citegraphdb");
+	conn, err := pgx.Connect(context.Background(), "postgres://postgres:postgres@localhost:5432/citegraphdb")
 	if err != nil {
 		return nil, err
 	}
