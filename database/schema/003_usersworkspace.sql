@@ -1,14 +1,14 @@
 -- +goose Up
-CREATE TYPE role AS ENUM ('Member', 'Owner');
-CREATE TABLE IF NOT EXISTS public."Workspace_Member"
-(
-    "User_ID" uuid NOT NULL REFERENCES public."Users",
-    "Workspace_ID" uuid NOT NULL REFERENCES public."Workspace",
-    "Role" role NOT NULL,
-    "Joined_At" timestamp with time zone NOT NULL,
-    CONSTRAINT "Primarykey" PRIMARY KEY ("User_ID", "Workspace_ID")
+CREATE TYPE workspace_role AS ENUM ('member', 'owner');
+
+CREATE TABLE IF NOT EXISTS workspace_members (
+    user_id      uuid NOT NULL REFERENCES users(user_id) ON DELETE RESTRICT,
+    workspace_id uuid NOT NULL REFERENCES workspaces(workspace_id) ON DELETE RESTRICT,
+    role         workspace_role NOT NULL,
+    joined_at    timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, workspace_id)
 );
-ALTER TABLE IF EXISTS public."Workspace_Member"
-    OWNER to postgres;
+
 -- +goose Down
-DROP TABLE IF EXISTS public."Workspace_Member";
+DROP TABLE IF EXISTS workspace_members;
+DROP TYPE IF EXISTS workspace_role;

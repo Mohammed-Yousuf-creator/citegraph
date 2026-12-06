@@ -1,16 +1,14 @@
 -- +goose Up
-CREATE TABLE IF NOT EXISTS public."Users"
-(
-    "User_ID" uuid NOT NULL,
-    "Username" "char"[] NOT NULL,
-    "Created_At" timestamp with time zone NOT NULL,
-    "Updated_At" timestamp with time zone NOT NULL,
-    "Bio" "char"[],
-    "Avatar_URL" "char"[],
-    "Email" "char"[] NOT NULL,
-    "Email_Verified_At" timestamp with time zone NOT NULL,
-    "Password_Hash" "char"[] NOT NULL,
-    CONSTRAINT "Users_pkey" PRIMARY KEY ("User_ID")
+CREATE TABLE IF NOT EXISTS users (
+    user_id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    username          text NOT NULL UNIQUE,
+    created_at        timestamptz NOT NULL DEFAULT now(),
+    updated_at        timestamptz NOT NULL DEFAULT now(),
+    bio               text,
+    avatar_url        text,
+    email             text NOT NULL UNIQUE,
+    email_verified_at timestamptz,
+    password_hash     text NOT NULL
 );
 
 -- +goose Down
